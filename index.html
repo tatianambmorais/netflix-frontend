@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Backendflix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Backendflix</h1>
+
+    <!-- MENU DESLOGADO -->
+    <div id="menu-deslogado" class="menu">
+        <button onclick="mostrarTela('cadastro')">Cadastrar</button>
+        <button onclick="mostrarTela('confirmar')">Confirmar Conta</button>
+        <button onclick="mostrarTela('login')">Login</button>
+    </div>
+
+    <!-- MENU LOGADO -->
+    <div id="menu-logado" class="menu hidden">
+        <p id="usuario-logado"></p>
+
+        <button onclick="mostrarTela('visualizar')">Catálogo</button>
+        <button id="btn-favoritos" onclick="carregarFavoritos()">Meus Favoritos</button>
+
+        <button id="btn-cadastrar-midia" class="hidden">Cadastrar Mídia</button>
+        <button id="btn-cartoes" class="hidden" onclick="carregarCartoes()">Meus Cartões</button>
+        <button onclick="logout()">Logout</button>
+    </div>
+
+    <!-- TELA: CADASTRO -->
+    <div id="tela-cadastro" class="tela hidden">
+        <h2>Cadastrar Usuário</h2>
+
+        <label>Tipo de usuário:</label>
+        <select id="cad-tipo" onchange="atualizarTipoCadastro()">
+            <option value="">Selecione...</option>
+            <option value="ADMIN">Administrador</option>
+            <option value="CLIENTE">Cliente</option>
+        </select>
+
+        <input id="cad-nome" placeholder="Nome completo">
+        <input id="cad-nascimento" type="date" placeholder="Data de nascimento">
+        <input id="cad-email" type="email" placeholder="E-mail">
+        <input id="cad-senha" type="password" placeholder="Senha">
+        <input id="cad-confirma" type="password" placeholder="Confirmar senha">
+        <input id="cad-cpf" placeholder="CPF/CNPJ">
+
+        <div id="cadastro-cartao" class="hidden">
+            <h3>Cartão</h3>
+            <input id="cad-cartao" placeholder="Número do cartão">
+            <input id="cad-validade" placeholder="Validade (MM/AA)">
+            <input id="cad-cvv" placeholder="CVV">
+            <input id="cad-titular" placeholder="Nome impresso">
+        </div>
+
+        <button class="primario" onclick="cadastrarUsuario()">Cadastrar</button>
+        <button onclick="voltar()">Voltar</button>
+    </div>
+
+    <!-- TELA: CONFIRMAR -->
+    <div id="tela-confirmar" class="tela hidden">
+        <h2>Confirmar Conta</h2>
+
+        <input id="conf-email" type="email" placeholder="E-mail">
+        <input id="conf-token" type="text" placeholder="Token">
+
+        <button class="primario" onclick="confirmarToken()">Confirmar</button>
+        <button onclick="voltar()">Voltar</button>
+    </div>
+
+    <!-- TELA: LOGIN -->
+    <div id="tela-login" class="tela hidden">
+        <h2>Login</h2>
+
+        <input type="email" id="email" placeholder="E-mail">
+        <input type="password" id="senha" placeholder="Senha">
+
+        <button class="primario" onclick="login()">Entrar</button>
+        <button onclick="voltar()">Voltar</button>
+    </div>
+
+    <!-- TELA: CATÁLOGO -->
+    <div id="tela-visualizar" class="tela hidden">
+        <h2>Catálogo de Mídias</h2>
+
+        <button onclick="carregarFilmes()">Listar Filmes</button>
+        <button onclick="carregarSeries()">Listar Séries</button>
+
+        <div id="lista-midias" class="lista"></div>
+
+        <button onclick="voltar()">Voltar</button>
+    </div>
+
+    <!-- TELA: FAVORITOS -->
+    <div id="tela-favoritos" class="tela hidden">
+        <h2>Meus Favoritos ❤️</h2>
+
+        <h3>📽 Filmes</h3>
+        <div id="fav-filmes" class="lista"></div>
+
+        <h3>🎬 Séries</h3>
+        <div id="fav-series" class="lista"></div>
+
+        <button onclick="voltar()">Voltar</button>
+    </div>
+
+    <!-- TELA: CADASTRAR MÍDIA -->
+    <div id="tela-cadastrar-midia" class="tela hidden">
+        <h2>Cadastrar Mídia</h2>
+
+        <select id="midia-tipo">
+            <option value="F">Filme</option>
+            <option value="S">Série</option>
+        </select>
+
+        <input id="midia-titulo" placeholder="Título">
+        <input id="midia-genero" placeholder="Gênero">
+        <input id="midia-relevancia" placeholder="Relevância">
+        <input id="midia-sinopse" placeholder="Sinopse">
+        <input id="midia-duracao" type="number" placeholder="Duração (min)">
+        <input id="midia-ano" type="number" placeholder="Ano">
+        <input id="midia-trailer" placeholder="URL do trailer">
+
+        <button class="primario" onclick="cadastrarMidia()">Cadastrar Mídia</button>
+        <button onclick="voltar()">Voltar</button>
+    </div>
+
+    <!-- TELA: CARTÕES DO CLIENTE -->
+<div id="tela-cartoes" class="tela hidden">
+    <h2>Meus Cartões 💳</h2>
+
+    <div id="lista-cartoes" class="lista"></div>
+
+    <button onclick="voltar()">Voltar</button>
+</div>
+
+<!-- TELA: EDITAR CARTÃO -->
+<div id="tela-editar-cartao" class="tela hidden">
+    <h2>Editar Cartão</h2>
+
+    <input id="edit-numero" placeholder="Número do cartão">
+    <input id="edit-nome" placeholder="Nome impresso">
+    <input id="edit-validade" placeholder="Validade (MM/AA)">
+    <input id="edit-cvv" placeholder="CVV">
+
+    <button class="primario" onclick="salvarEdicaoCartao()">Salvar</button>
+    <button onclick="voltar()">Voltar</button>
+</div>
+
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
