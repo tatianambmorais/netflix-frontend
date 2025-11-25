@@ -277,6 +277,12 @@ async function confirmarToken() {
     });
 
     alert(await resposta.text());
+
+     if (resposta.ok) {
+        // 🔥 Depois de confirmar, vai direto para o login
+        mostrarTela("login");
+    }
+    
 }
 
 // ============================
@@ -504,4 +510,37 @@ async function carregarFavoritos() {
         dados.series.length === 0
             ? "<p>Nenhuma série favoritada.</p>"
             : dados.series.map(criarCard).join("");
+}
+
+function limparCampos() {
+
+    // CADASTRO
+    document.getElementById("cad-tipo").value = "";
+    document.getElementById("cad-nome").value = "";
+    document.getElementById("cad-nascimento").value = "";
+    document.getElementById("cad-email").value = "";
+    document.getElementById("cad-senha").value = "";
+    document.getElementById("cad-confirma").value = "";
+    document.getElementById("cad-cpf").value = "";
+    document.getElementById("cad-cartao").value = "";
+    document.getElementById("cad-validade").value = "";
+    document.getElementById("cad-cvv").value = "";
+    document.getElementById("cad-titular").value = "";
+    document.getElementById("cadastro-cartao").classList.add("hidden");
+
+    // LOGIN
+    document.getElementById("email").value = "";
+    document.getElementById("senha").value = "";
+
+    // CONFIRMAR TOKEN
+    document.getElementById("conf-email").value = "";
+    document.getElementById("conf-token").value = "";
+}
+
+function mostrarTela(nome) {
+    document.querySelectorAll(".tela").forEach(t => t.classList.add("hidden"));
+
+    limparCampos(); // 🔥 limpa tudo antes de exibir a nova tela
+
+    document.getElementById("tela-" + nome).classList.remove("hidden");
 }
