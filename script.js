@@ -348,6 +348,17 @@ async function cadastrarMidia() {
     if (!resposta.ok) return alert("Erro ao cadastrar mídia!");
 
     alert("Mídia cadastrada com sucesso!");
+
+    document.getElementById("midia-tipo").value = "";
+    document.getElementById("midia-titulo").value = "";
+    document.getElementById("midia-genero").value = "";
+    document.getElementById("midia-relevancia").value = "";
+    document.getElementById("midia-sinopse").value = "";
+    document.getElementById("midia-duracao").value = "";
+    document.getElementById("midia-ano").value = "";
+    document.getElementById("midia-trailer").value = "";
+
+
     voltar();
 }
 
